@@ -3,10 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Get NFO Stadia</title>
-  <meta name="description" content="Download the NFO Stadia app on the App Store or Google Play.">
-  <meta property="og:title" content="Get NFO Stadia">
-  <meta property="og:description" content="Download the NFO Stadia app on the App Store or Google Play.">
+  <title>Get the NFO Stadia app</title>
+  <meta name="description" content="Download NFO Stadia, the National Finance Olympiad app, on the App Store or Google Play.">
+  <meta name="theme-color" content="#C2D8FF">
+  <meta property="og:title" content="Get the NFO Stadia app">
+  <meta property="og:description" content="Exams, study material and results for the National Finance Olympiad. On iPhone and Android.">
+  <meta property="og:image" content="https://get.nationalfinanceolympiad.com/assets/og-image.png">
+  <meta property="og:url" content="https://get.nationalfinanceolympiad.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <script>
     (function () {
       var IOS = "https://apps.apple.com/in/app/nfo-stadia/id6813060800";
@@ -22,27 +28,222 @@
       else if (isIOS) location.replace(IOS);
     })();
   </script>
+  <link rel="preload" href="/assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: system-ui, -apple-system, sans-serif; background: #0f1220; color: #f4f5fa; }
-    main { text-align: center; padding: 32px; max-width: 420px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; }
-    p { color: #b7bbd0; margin: 0 0 28px; line-height: 1.5; }
-    .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    a { display: inline-block; padding: 14px 22px; border-radius: 12px; background: #f4f5fa;
-        color: #0f1220; text-decoration: none; font-weight: 600; min-width: 150px; }
-    a:hover { background: #fff; }
+    @font-face {
+      font-family: "Gabarito";
+      src: url("/assets/gabarito.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    :root {
+      --brand: #194C89;
+      --brand-72: rgba(25, 76, 137, 0.72);
+      --brand-soft: #C2D8FF;
+      --ink: #0F2A4D;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Gabarito", system-ui, sans-serif;
+      color: var(--ink);
+      /* Static fallback in the shader's colours, shown before WebGL draws or if it can't */
+      background: linear-gradient(110deg, #ffffff 0%, #eef4ff 38%, #b7d1ff 62%, #d4e3ff 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 32px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 56px;
+      align-items: center;
+    }
+    .logo { width: 220px; height: auto; display: block; margin-bottom: 36px; }
+    h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      margin: 0 0 18px;
+    }
+    .lede {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: var(--brand-72);
+      max-width: 30ch;
+      margin: 0 0 28px;
+    }
+    .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .points li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 1.05rem; font-weight: 500; color: var(--ink);
+    }
+    .points li::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--brand); flex: none;
+    }
+
+    .stores { display: grid; grid-template-columns: repeat(2, 256px); gap: 20px; }
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 1px 2px rgba(15, 42, 77, 0.06), 0 18px 40px -18px rgba(25, 76, 137, 0.35);
+      text-align: center;
+    }
+    .qr {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 0 1px rgba(25, 76, 137, 0.10);
+    }
+    .qr img { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+    .card .label { font-size: 0.85rem; font-weight: 500; color: var(--brand-72); margin: 0 0 4px; }
+    .card .store { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0 0 14px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 14px;
+      background: var(--brand); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 0.98rem; white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: #133d70; }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 3px solid var(--brand-soft); outline-offset: 2px; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .hint { grid-column: 1 / -1; text-align: center; font-size: 0.92rem; color: var(--brand-72); margin: 4px 0 0; }
+
+    footer {
+      text-align: center; padding: 20px 24px 28px;
+      font-size: 0.85rem; color: var(--brand-72);
+    }
+    footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; text-align: center; }
+      .logo { margin: 0 auto 28px; }
+      .lede { margin-left: auto; margin-right: auto; }
+      .points { justify-content: center; }
+      .stores { justify-content: center; }
+    }
+    /* Phones: QR codes are pointless on the device you'd scan with; show plain buttons */
+    @media (max-width: 560px) {
+      .logo { width: 180px; }
+      .points { display: none; }
+      .stores { grid-template-columns: 1fr; width: 100%; max-width: 340px; margin: 0 auto; }
+      .qr, .card .label, .hint { display: none; }
+      .card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
   <main>
-    <h1>NFO Stadia</h1>
-    <p>Open this link on your phone, or pick your store below.</p>
-    <div class="stores">
-      <a href="https://apps.apple.com/in/app/nfo-stadia/id6813060800">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=com.nfostadia">Google Play</a>
-    </div>
+    <section>
+      <img class="logo" src="/assets/logo.png" width="590" height="251" alt="NFO Stadia">
+      <h1>Your finance<br>Olympiad, in<br>your pocket.</h1>
+      <p class="lede">Get the NFO Stadia app for exams, study material and results from the National Finance Olympiad.</p>
+      <ul class="points">
+        <li>Take your NFO exams on your phone</li>
+        <li>Learn with quests, lessons and e-books</li>
+        <li>See your results and certificates</li>
+      </ul>
+    </section>
+
+    <section class="stores" aria-label="Download the app">
+      <div class="card">
+        <div class="qr"><img src="/assets/qr-ios.svg" alt="QR code for NFO Stadia on the App Store"></div>
+        <p class="label">Scan with your iPhone</p>
+        <p class="store">App Store</p>
+        <a class="btn" href="https://apps.apple.com/in/app/nfo-stadia/id6813060800">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for iPhone
+        </a>
+      </div>
+      <div class="card">
+        <div class="qr"><img src="/assets/qr-android.svg" alt="QR code for NFO Stadia on Google Play"></div>
+        <p class="label">Scan with your Android phone</p>
+        <p class="store">Google Play</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.nfostadia">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for Android
+        </a>
+      </div>
+      <p class="hint">Point your phone's camera at the code for your phone.</p>
+    </section>
   </main>
+
+  <footer>
+    A <a href="https://nationalfinanceolympiad.com">National Finance Olympiad</a> app
+  </footer>
+
+  <script>
+    // The same soft blue-white wave backdrop as the NFO Stadia login screen (ShaderCanvas.tsx).
+    (function () {
+      var canvas = document.getElementById("bg");
+      var gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+      if (!gl) { canvas.remove(); return; }
+      var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+      var fs = [
+        "precision highp float;uniform vec2 r;uniform float t;",
+        "void main(){vec2 uv=gl_FragCoord.xy/r;",
+        "float w1=sin(uv.x*3.+t*.5)*.5;float w2=cos(uv.y*2.-t*.4)*.4;",
+        "float d=uv.x+w1+w2;float g=smoothstep(.2,.9,d);",
+        "vec3 white=vec3(1.);vec3 blue=vec3(.45,.68,1.);",
+        "float e=smoothstep(.18,0.,abs(d-.55));",
+        "vec3 c=mix(white,blue,g*.45);c=mix(c,blue,e*.28);",
+        "gl_FragColor=vec4(c,1.);}"
+      ].join("");
+      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+      var prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t");
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      function draw(time) {
+        gl.uniform2f(uR, canvas.width, canvas.height);
+        gl.uniform1f(uT, time / 1000);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      size();
+      addEventListener("resize", function () { size(); draw(last); });
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var last = 0, frame = 1000 / 30;
+      if (still) { draw(0); return; }
+      (function loop(now) {
+        if (now - last >= frame && !document.hidden) { last = now; draw(now); }
+        requestAnimationFrame(loop);
+      })(0);
+    })();
+  </script>
 </body>
 </html>
