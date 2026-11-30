@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get NFO Stadia</title>
+  <meta name="description" content="Download the NFO Stadia app on the App Store or Google Play.">
+  <meta property="og:title" content="Get NFO Stadia">
+  <meta property="og:description" content="Download the NFO Stadia app on the App Store or Google Play.">
+  <script>
+    (function () {
+      var IOS = "https://apps.apple.com/in/app/nfo-stadia/id6813060800";
+      var ANDROID = "https://play.google.com/store/apps/details?id=com.nfostadia";
+      // Optional campaign tag: get.nationalfinanceolympiad.com/?c=whatsapp
+      var c = new URLSearchParams(location.search).get("c");
+      if (c) ANDROID += "&referrer=" + encodeURIComponent("utm_source=" + c + "&utm_medium=comms");
+      var ua = navigator.userAgent || "";
+      var isAndroid = /android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (isAndroid) location.replace(ANDROID);
+      else if (isIOS) location.replace(IOS);
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           font-family: system-ui, -apple-system, sans-serif; background: #0f1220; color: #f4f5fa; }
+    main { text-align: center; padding: 32px; max-width: 420px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    p { color: #b7bbd0; margin: 0 0 28px; line-height: 1.5; }
+    .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    a { display: inline-block; padding: 14px 22px; border-radius: 12px; background: #f4f5fa;
+        color: #0f1220; text-decoration: none; font-weight: 600; min-width: 150px; }
+    a:hover { background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NFO Stadia</h1>
+    <p>Open this link on your phone, or pick your store below.</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/in/app/nfo-stadia/id6813060800">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.nfostadia">Google Play</a>
+    </div>
+  </main>
+</body>
+</html>
