@@ -8,7 +8,11 @@
   <meta name="theme-color" content="#C2D8FF">
   <meta property="og:title" content="Get the NFO Stadia app">
   <meta property="og:description" content="Exams, study material and results for the National Finance Olympiad. On iPhone and Android.">
-  <meta property="og:image" content="https://get.nationalfinanceolympiad.com/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://get.nationalfinanceolympiad.com/assets/og-app.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Get the NFO Stadia app on the App Store and Google Play">
   <meta property="og:url" content="https://get.nationalfinanceolympiad.com/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
@@ -231,7 +235,7 @@
       }
       function draw(time) {
         gl.uniform2f(uR, canvas.width, canvas.height);
-        gl.uniform1f(uT, time / 1000);
+        gl.uniform1f(uT, 6 + time / 1000); // start in the light-left frame family (see marketing/README)
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
       size();
