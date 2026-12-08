@@ -25,7 +25,7 @@
       // iOS: App Store Connect campaign (App Analytics > Campaigns); untagged visits count as "get-link".
       var c = (new URLSearchParams(location.search).get("c") || "").trim().slice(0, 40);
       if (c) ANDROID += "&referrer=" + encodeURIComponent("utm_source=" + c + "&utm_medium=comms");
-      var IOS = "https://apps.apple.com/app/apple-store/id6813060800?pt=123169121&ct=" +
+      var IOS = "https://apps.apple.com/in/app/nfo-stadia/id6813060800?pt=123169121&ct=" +
                 encodeURIComponent(c || "get-link") + "&mt=8";
       var ua = navigator.userAgent || "";
       var isAndroid = /android/i.test(ua);
@@ -178,7 +178,7 @@
         <div class="qr"><img src="/assets/qr-ios.svg" alt="QR code for NFO Stadia on the App Store"></div>
         <p class="label">Scan with your iPhone</p>
         <p class="store">App Store</p>
-        <a class="btn" href="https://apps.apple.com/app/apple-store/id6813060800?pt=123169121&amp;ct=web&amp;mt=8">
+        <a class="btn" href="https://apps.apple.com/in/app/nfo-stadia/id6813060800?pt=123169121&amp;ct=web&amp;mt=8">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download for iPhone
         </a>
